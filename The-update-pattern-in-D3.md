@@ -99,9 +99,80 @@ function updateDonutChart(data) {
 }
 ```
 
-
-
-
-
+<br>
+<br>
 
 # Updating the bar chart
+The donut chart shows the top 5 materials for each category. To make the prototype more interesting, we also update the bar chart based on those materials. Once the user hovers over a slice of the donut, it shows which categories also have that material. The width of the bars now indicates how much of the selected material each category has.
+
+Something that could be improved in this prototype is the query. It only retrieves the top 5 materials of each category. If the selected material would be top >6, the materials wouldn't show up.
+
+The width of the bars is fairly small when hovered, so I wanted to update the axes. I decided against that since it can confuse the user into thinking the materials are of greater value than they are.
+
+![Image from Gyazo](https://i.gyazo.com/8bb7d5f3cbabcf7894bd038ca1be175d.gif)
+
+
+```
+.on('mouseover', function(d, i) {
+  handleDonutHover(d, i, categories, currentMaterials);
+  ...
+})
+```
+
+We pass the `selected element`, `index`, `categories` and `currentMaterials` 
+
+We want to check if any of the categories contain the selected material.
+We get the current material by using the index of the selected element as an identifier in the current materials. Like this `currentMaterials[i].name`.
+
+I first, want to check for each element if this condition is true: `material.name === currentMaterials[i].name`.
+Because we don't want to modify the structure(amount, order of the arr), I use a map. Then I want to check if any of the materials are the same. For this, we can use the method `some()`, which returns true or false is any values match the condition
+
+``` js
+const categoriesWithClickedMaterial = categories.map(el => {
+  return el.materials.some(function(material) {
+    return material.name === currentMaterials[i].name ? el : false;
+  });
+});
+```
+
+If we check the material `papier` we see that the first and third categories also have this material.
+``` js
+ (5) [true, false, true, false, false]
+```
+
+Now we know if each category contains the selected material, we want to update the width of each bar accordingly.
+
+
+``` js
+d3.selectAll('.bar').attr('width', (d, currentBar) => {
+  ...
+});
+```
+
+Within that `.attr` we can return a unique value for each bar.
+
+For each bar, we can check if there is a value with `const hasMaterial = categoriesWithClickedMaterial[currentBar];`. This simply returns a boolean for each bar.
+
+We also want to get the material inside the categories that matches the selected material. With a filter method we check if the materials check the selected material.
+const material = categories[currentBar].materials.filter(el => el.name === currentMaterials[i].name);
+
+Then we can use this data to return the correct value for each bar. With a ternary operator, I check if each category has this material. If true, return the material value and scale it. Otherwise, the width of the bar is 0. 
+
+There is a bug in the database where are different materials with the same name. Therefore I always get the first value of the materials.
+
+``` 
+  return hasMaterial ? xScale(material[0].value) : 0;
+```
+
+
+### In conclusion
+I covered how I know which category contains the selected material from the donut chart. Then I created a new array with the value of the selected material within each category. This array is used to update the width of each bar in the bar graph. This only requires me to update the bar chart.
+
+``` js
+d3.selectAll('.bar').attr('width', (d, currentBar) => {
+  // check if there if the value exists then get that value with filter
+  const hasMaterial = categoriesWithClickedMaterial[currentBar];
+  const material = categories[currentBar].materials.filter(el => el.name === currentMaterials[i].name);
+  return hasMaterial ? xScale(material[0].value) : 0;
+});
+```
