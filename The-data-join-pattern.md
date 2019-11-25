@@ -1,8 +1,14 @@
-Demo hover
-Demo update
+# Data from bar to donut
+In this example, I'll explain how I connect two different charts. The first chart is a horizontal bar chart which, in this case, updates the data of the donut chart. You can see the bar chart as a fancy alternative to a dropdown. Once the user hovers over a bar in the graph, the content will update. 
 
+### The process
+1. Get the right data with selection of the bar chart
+2. Pass the data to an update function
+3. Update the donut chart
 
 > Disclaimer this explanation is a simplified version of the prototype.
+
+![Image from Gyazo](https://i.gyazo.com/5501ba6a35d6204a87395a91632bd03c.gif)
 
 ## What data do we update here?
 There are 19 main categories in total, but for this example, I'll show 2. This is how the objects are structured. In this case, we want to populate the donut chart with materials from the first category and then update it with materials from the second.
@@ -12,7 +18,7 @@ There are 19 main categories in total, but for this example, I'll show 2. This i
 1: {name: "kunst", value: 188227, materials: Array(5)}
 ```
 
-Each category shows the 5 most common materials. The materials have a value which is the amount of objects and a name. 
+Each category shows the 5 most common materials. The materials have a name(string) and value(number) which is the number of objects of said material. 
 
 ``` js
 0: {name: "papier (vezelproduct)", value: 12411}
@@ -31,9 +37,9 @@ Each category shows the 5 most common materials. The materials have a value whic
 ```
 
 ## How to update the data?
-Retrieving the data is fairly simple. What we do is first update the donut graph with the first category. To get this then we look at `categories[0]`. 
+Retrieving the data is fairly simple. What we do, is first update the donut graph with the data of the first category. To get this then we look at `categories[0]`. 
 
-Then we need to update this to the current category. With events like `mouseenter` you can get the current index of the element you are hovering on. Make sure you have two 
+Then we need to update this to the current category. With events like `mouseenter` you can get the current index of the element you are hovering on. Make sure you pass two arguments. The first one is for the element itself, the second will be your index.
 
 ``` js
 .on('mouseenter', function(d, selectedBar) {
