@@ -112,7 +112,7 @@ The width of the bars is fairly small when hovered, so I wanted to update the ax
 ![Image from Gyazo](https://i.gyazo.com/8bb7d5f3cbabcf7894bd038ca1be175d.gif)
 
 
-```
+``` js
 .on('mouseover', function(d, i) {
   handleDonutHover(d, i, categories, currentMaterials);
   ...
@@ -121,6 +121,7 @@ The width of the bars is fairly small when hovered, so I wanted to update the ax
 
 We pass the `selected element`, `index`, `categories` and `currentMaterials` 
 
+## Check if the categories contain the selected material
 We want to check if any of the categories contain the selected material.
 We get the current material by using the index of the selected element as an identifier in the current materials. Like this `currentMaterials[i].name`.
 
@@ -140,6 +141,7 @@ If we check the material `papier` we see that the first and third categories als
  (5) [true, false, true, false, false]
 ```
 
+## Updating the bar width 
 Now we know if each category contains the selected material, we want to update the width of each bar accordingly.
 
 
@@ -160,12 +162,12 @@ Then we can use this data to return the correct value for each bar. With a terna
 
 There is a bug in the database where are different materials with the same name. Therefore I always get the first value of the materials.
 
-``` 
+``` js
   return hasMaterial ? xScale(material[0].value) : 0;
 ```
 
 
-### In conclusion
+## In conclusion
 I covered how I know which category contains the selected material from the donut chart. Then I created a new array with the value of the selected material within each category. This array is used to update the width of each bar in the bar graph. This only requires me to update the bar chart.
 
 ``` js
