@@ -43,8 +43,7 @@ Then we need to update this to the current category. With events like `mouseente
 });
 ```
 
-[![Image from Gyazo](https://i.gyazo.com/bdbb118e3ec1844c67d9c9e7eb05870b.gif)]
-(https://gyazo.com/bdbb118e3ec1844c67d9c9e7eb05870b)
+![Image from Gyazo](https://i.gyazo.com/bdbb118e3ec1844c67d9c9e7eb05870b.gif)
 
 ## Pass data to the update function
 This data will be passed to the update function. This is done inside the event described above. 
