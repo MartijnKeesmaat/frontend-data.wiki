@@ -1,0 +1,1 @@
+Het voorbeeld dat je gebruikt hebt om je vis te maken, dan kan je in 1 oogopslag zien welke features de student zelf gemaakt heeft.
