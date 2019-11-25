@@ -1,3 +1,11 @@
+In [this video](https://www.youtube.com/watch?v=IyIAR65G-GQ), Curran Kelleher talks about the general update pattern of D3.js. This served as the base of my interactions. When you call `selectAll()` followed by a method you start the data join pattern. You can then handle these three states: `enter()`, `update` and `exit()`.
+
+![](https://www.amphinicy.com/sites/default/files/inline-images/D3-2.png)
+
+This fan diagram illustrates the data join pattern. It shows the three states `enter`, `update` and `exit`. Enter is the state when there is data, but no elements. You then create the DOM elements which are linked to the data. This means that in the update phase you can access both the data and DOM elements. You can then use `exit()` to clear the data and `remove()` to clear the DOM elements.
+
+Below I'll explain how I adapted this pattern to interconnect both the bar chart and the donut chart. The bar chart will update the data in the donut chart and vice versa.
+
 # Data from bar to donut
 In this example, I'll explain how I connect two different charts. The first chart is a horizontal bar chart which, in this case, updates the data of the donut chart. You can see the bar chart as a fancy alternative to a dropdown. Once the user hovers over a bar in the graph, the content will update. 
 
@@ -93,69 +101,7 @@ function updateDonutChart(data) {
 
 
 
-https://www.youtube.com/watch?v=IyIAR65G-GQ
 
 
-when you call select all and then dot data that's when you create a d3 data join the data join of d3 concerns itself with data and array of data and elements as in Dom elements for example our circle elements and it's able to handle these three cases of enter update and exit.
-
-![](https://www.amphinicy.com/sites/default/files/inline-images/D3-2.png)
-
-- exit in this case remove the data, but keeps the DOM element
-- You can modify this element if you want
-- with remove you can remove the dom element as wells
-
-
-
-Het moet duidelijk zijn hoe enter, update exit gebruikt wordt. Wordt bijv de vis aangepast van cirkels dan is dat niet zo goed als wanneer cirkels worden verwijderd via de loop. (edited)
-
-
-# Updating the donut chart
 
 # Updating the bar chart
-
-``` js
- .on('mouseover', function(d, i) {
-      handleDonutHover(d, i, categories, data, xScale);
-      d3.select('.donut-title').text(`${d.data.value}`);
-      d3.select('.donut-sub-title').text('Objecten');
-      d3.select(this)
-        .style('cursor', 'pointer')
-        .style('fill', shadeColor(color[i], -20));
-    })
-    .on('mouseout', function(d, i) {
-      handleDonutLeave(categories, xScale);
-      d3.select(this)
-        .style('cursor', 'none')
-        .style('fill', color[i]);
-    })
-```
-
-
-``` js
-
-function handleDonutHover(d, i, categories, data, xScale) {
-
-
-  d3.select('.bar-chart h1').text(capitalize(data[i].name));
-  d3.select('.bar-chart p').text('Welke categorieën hebben dit material?');
-  d3.selectAll('.bar').attr('width', (d, j) => {
-    // check if there if the value exists then get that value with filter
-    const hasMaterial = categoriesWithClickedMaterial[j];
-    const material = categories[j].materials.filter(el => el.name === data[i].name);
-    return hasMaterial ? xScale(material[0].value) : 0;
-  });
-}
-
-```
-
-
-
-```
-  // returns an arry with true or false if it contains the clicked material
-  const categoriesWithClickedMaterial = categories.map(el => {
-    return el.materials.some(function(subElement) {
-      return subElement.name === data[i].name ? el : false;
-    });
-  });
-```
-
