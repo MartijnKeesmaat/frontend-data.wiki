@@ -1,5 +1,3 @@
-Het voorbeeld dat je gebruikt hebt om je vis te maken, dan kan je in 1 oogopslag zien welke features de student zelf gemaakt heeft. 
-
 There are three cases of code samples I used
 - **Code in it's entirity** - these are code blocks like the [helper](https://github.com/MartijnKeesmaat/functional-programming/blob/master/src/scripts/helpers.js) functions. An example of this is the wrap function which allows for text wrapping of svg text elements.
 - **Modified examples** - I used three examples, two for the donut chart and one for the bar chart. These will be explained in this document.
@@ -13,7 +11,9 @@ The interaction I wanted to create consists of a graph which updates another gra
 
 [The example](http://bl.ocks.org/dbuezas/9306799) shows how you can update data when clicked on the button. It will populate the donut graph with random data.
 
-I copied this example, populated it with my data, removed the button and labels. I did keep the color scheme. It seemed to fit better to my concept than the previous scheme.
+I copied this example, populated it with my data, removed the button and labels.
+
+I did keep the color scheme. It seemed to fit better to my concept than the previous scheme.
 
 [![Image from Gyazo](https://i.gyazo.com/00dbb49ec182ed6bd99f3d5acb2fad75.gif)](https://gyazo.com/00dbb49ec182ed6bd99f3d5acb2fad75)
 
