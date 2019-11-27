@@ -1,9 +1,4 @@
 # Process
-## Data Cleaning
-The data that is being fetched from the database is pretty clean. The only thing I needed to do was format it in the right way. Therefore I worked on this data-cleaning exercise. The goal of this exercise is to end up with an array with only valid hex colors. This means a hash sign followed by either 3 or 6 values. These values can be a number from 0-9 or a letter from a-f. The letters can be lowercase and uppercase. If a value has these characteristics but misses the hash, we'll add it. If there is a color name we check if we have the same name stored in our object and then replace that value for a hex. If there is an empty value we replace it with null. These values will not be removed since each value comes from a student. If the empty value would be removed then the order of colors wouldn't equal the order of students.
-
-[See the page](https://github.com/MartijnKeesmaat/functional-programming/wiki/Data-cleaning-exercise)
-
 ## Concept
 This page document the process I went through to arrive at the current concept. What I want is to display each category with their respective sub-categories. Then show information based on each category. Information like the materials each category has. This is a problem. It's a huge amount of data to process. I think it's wise to separate these categories. First focus on the categories and then when there is room to work with, we can improve that.
 
@@ -16,7 +11,7 @@ In the final solution, I first fetch every main category with its respective ter
 [See the page](https://github.com/MartijnKeesmaat/functional-programming/wiki/Quest-for-the-query)
 
 
-## How I adapted the example code and made it my own
+## Examples & my work
 There are three cases of code samples I used
 
 - Code in it's entirity - these are code blocks like the helper functions. An example of this is the wrap function which allows for text wrapping of svg text elements.
@@ -26,7 +21,6 @@ Since I continued the work I did for functional-programming, I will continue thi
 
 [See the page](https://github.com/MartijnKeesmaat/functional-programming/wiki/How-I-adapted-the-example-code-and-made-it-my-own)
 
-<br>
 <br>
 
 # Notes & thoughts
