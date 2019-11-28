@@ -1,25 +1,26 @@
-# Concept
+# The process
+## Concept
 For this project, I created a dashboard that first shows the main categories of the NMVW organization and second the materials of their respective categories. The categories are displayed in a bar chart. This chart shows 5 categories. If the user scrolls he/she can view all categories. The user will be greeted with the materials of a category when clicked on a bar in the bar chart.
 
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/concept-process)
 
-# From Sketch to Design
+## From Sketch to Design
 The design page is very minimal. It explains the visual design choices I made to arrive at the current design. The interaction between two graphs Layout left to right. The left graph that updates the graph on the right. Color palette from [ColorHunt](https://colorhunt.co/palette/361) looked for a warm palette. Brown tones. The colours symbolize materials. Only highlight one category since that is the one that passes data to the right. Sans-serif typeface works well with small texts.
 
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/From-Sketch-to-Design)
 
 
-# Data Cleaning
+## Data Cleaning
 The goal is to end up with an array with only valid hex colors. This means a hash sign followed by either 3 or 6 values. These values can be a number from 0-9 or a letter from a-f. The letters can be lowercase and uppercase. If a value has these characteristics but misses the hash, we'll add it. If there is a color name we check if we have the same name stored in our object and then replace that value for a hex.
 
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/Data-cleaning)
 
-# Quest Tor The Query
+## Quest Tor The Query
 The first concept was to show the categories with their respective sub-categories. Retrieving the relation of each category proved to be difficult. It is not possible with just one query. What could be possible is to write a new query for each main category, then one for their sub-categories and then one for every sub-sub-category. Then we would display the data into a sun-burst like this.
 
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/Quest-for-the-query)
 
-# Examples & My work
+## Examples & My work
 There are three cases of code samples I used: 
 - Code in its entirety - these are code blocks like the helper functions. An example of this is the wrap function which allows for text wrapping of SVG text elements.
 - Modified examples - I used three examples, two for the donut chart and one for the bar chart. These will be explained in this document.
@@ -30,7 +31,7 @@ Since I continued the work I did for functional-programming, I will continue thi
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/Examples-&-My-work)
 
 
-# The Update Pattern in D3
+## The Update Pattern in D3
 In his video, Curran Kelleher talks about the general update pattern of D3.js. This video served as the base of my interactions. I cover how I know which category contains the selected material from the donut chart. Then I created a new array with the value of the selected material within each category. This array is used to update the width of each bar in the bar graph. This only requires me to update the bar chart.
 
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/The-update-pattern-in-D3)
