@@ -161,7 +161,7 @@ Because we don't want to modify the structure(amount, order of the arr), I use a
 ```js
 const categoriesWithClickedMaterial = categories.map(el => {
   return el.materials.some(function(material) {
-    return material.name === currentMaterials[i].name ? el : false;
+    return material.name === currentMaterials[i].name;
   });
 });
 ```
@@ -186,10 +186,6 @@ We also want to get the material inside the categories that matches the selected
 const material = categories[currentBar].materials.filter(el => el.name === currentMaterials[i].name);
 ```
 
-Then we can use this data to return the correct value for each bar. With a ternary operator, I check if each category has this material. If true, return the material value and scale it. Otherwise, the width of the bar is 0.
-
-There is a bug in the database where are different materials with the same name. Therefore I always get the first value of the materials.
-
 ## How to update the bar chart with this data?
 
 Now we know if each category contains the selected material, we want to update the width of each bar accordingly.
@@ -200,7 +196,9 @@ d3.selectAll('.bar').attr('width', (d, currentBar) => {
 });
 ```
 
-Within that `.attr` method we can return a unique value for each bar.
+Then we can use this data to return the correct value for each bar. With a ternary operator, I check if each category has this material. If true, return the material value and scale it. Otherwise, the width of the bar is 0.
+
+There is a bug in the database where are different materials with the same name. Therefore I always get the first value of the materials.
 
 ```js
 return hasMaterial ? xScale(material[0].value) : 0;
@@ -217,3 +215,7 @@ d3.selectAll('.bar').attr('width', (d, currentBar) => {
   return hasMaterial ? xScale(material[0].value) : 0;
 });
 ```
+
+<br>
+
+![](https://camo.githubusercontent.com/30e1e4b2b0dd4e35994344799d32c661d4548d07/68747470733a2f2f692e6779617a6f2e636f6d2f38626237643566336362616263663738393462643033386361316265313735642e676966)
