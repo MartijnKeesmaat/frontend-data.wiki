@@ -11,12 +11,12 @@ The design page is very minimal. It explains the visual design choices I made to
 
 
 ## Data Cleaning
-The goal is to end up with an array with only valid hex colors. This means a hash sign followed by either 3 or 6 values. These values can be a number from 0-9 or a letter from a-f. The letters can be lowercase and uppercase. If a value has these characteristics but misses the hash, we'll add it. If there is a color name we check if we have the same name stored in our object and then replace that value for a hex.
+The data that is being fetched from the database is pretty clean. The only thing I needed to do was format it in the right way. Therefore I worked on this data-cleaning exercise. The goal of this exercise is to end up with an array with only valid hex colors. This means a hash sign followed by either 3 or 6 values. These values can be a number from 0-9 or a letter from a-f. The letters can be lowercase and uppercase. If a value has these characteristics but misses the hash, we'll add it. If there is a color name we check if we have the same name stored in our object and then replace that value for a hex. If there is an empty value we replace it with null. These values will not be removed since each value comes from a student. If the empty value would be removed then the order of colors wouldn't equal the order of students.
 
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/Data-cleaning)
 
 ## Quest Tor The Query
-The first concept was to show the categories with their respective sub-categories. Retrieving the relation of each category proved to be difficult. It is not possible with just one query. What could be possible is to write a new query for each main category, then one for their sub-categories and then one for every sub-sub-category. Then we would display the data into a sun-burst like this.
+In the final solution, I first fetch every main category with its respective termmaster link. The termmasters are combined with the name and object count into an array of objects. Now we have the termmasters we retrieve the materials of each category. With a forEach loop, we can iterate over each category and retrieve new data.
 
 [See the page](https://github.com/MartijnKeesmaat/frontend-data/wiki/Quest-for-the-query)
 
