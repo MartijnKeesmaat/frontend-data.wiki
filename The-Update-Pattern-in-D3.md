@@ -147,6 +147,13 @@ We pass the `selected element`, `index`, `categories` and `currentMaterials`
 We want to check if any of the categories contain the selected material.
 We get the current material by using the index of the selected element as an identifier in the current materials. Like this `currentMaterials[i].name`.
 
+We'll need to know two things for this:
+
+1. Does the category contain the selected material
+2. What is the amount of the material within that category
+
+## Does the category contain the selected material
+
 I first, want to check for each element if this condition is true: `material.name === currentMaterials[i].name`.
 Because we don't want to modify the structure(amount, order of the arr), I use a map. Then I want to check if any of the materials are the same. For this, we can use the method `some()`, which returns true or false is any values match the condition
 
@@ -164,7 +171,7 @@ If we check the material `papier` we see that the first and third categories als
 (5)[(true, false, true, false, false)];
 ```
 
-## Updating the bar width
+## What is the amount of the material within that category
 
 Now we know if each category contains the selected material, we want to update the width of each bar accordingly.
 
