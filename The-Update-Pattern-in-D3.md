@@ -149,10 +149,11 @@ We get the current material by using the index of the selected element as an ide
 
 We'll need to know two things for this:
 
-1. Does the category contain the selected material
-2. What is the amount of the material within that category
+1. Does the category contain the selected material?
+2. What is the amount of the material within that category?
+3. How to update the bar chart with this data?
 
-## Does the category contain the selected material
+## Does the category contain the selected material?
 
 I first, want to check for each element if this condition is true: `material.name === currentMaterials[i].name`.
 Because we don't want to modify the structure(amount, order of the arr), I use a map. Then I want to check if any of the materials are the same. For this, we can use the method `some()`, which returns true or false is any values match the condition
@@ -171,23 +172,13 @@ If we check the material `papier` we see that the first and third categories als
 (5)[(true, false, true, false, false)];
 ```
 
-## What is the amount of the material within that category
-
-Now we know if each category contains the selected material, we want to update the width of each bar accordingly.
-
-```js
-d3.selectAll('.bar').attr('width', (d, currentBar) => {
-  ...
-});
-```
-
-Within that `.attr` method we can return a unique value for each bar.
-
 For each bar, we can check if there is a value with
 
 `const hasMaterial = categoriesWithClickedMaterial[currentBar];`
 
 This simply returns a boolean for each bar.
+
+## What is the amount of the material within that category?
 
 We also want to get the material inside the categories that matches the selected material. With a filter method we check if the materials check the selected material.
 
@@ -198,6 +189,18 @@ const material = categories[currentBar].materials.filter(el => el.name === curre
 Then we can use this data to return the correct value for each bar. With a ternary operator, I check if each category has this material. If true, return the material value and scale it. Otherwise, the width of the bar is 0.
 
 There is a bug in the database where are different materials with the same name. Therefore I always get the first value of the materials.
+
+## How to update the bar chart with this data?
+
+Now we know if each category contains the selected material, we want to update the width of each bar accordingly.
+
+```js
+d3.selectAll('.bar').attr('width', (d, currentBar) => {
+  ...
+});
+```
+
+Within that `.attr` method we can return a unique value for each bar.
 
 ```js
 return hasMaterial ? xScale(material[0].value) : 0;
