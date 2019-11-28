@@ -196,7 +196,7 @@ d3.selectAll('.bar').attr('width', (d, currentBar) => {
 });
 ```
 
-Then we can use this data to return the correct value for each bar. With a ternary operator, I check if each category has this material. If true, return the material value and scale it. Otherwise, the width of the bar is 0.
+We can now use this data to return the correct value for each bar. With a ternary operator, I check if each category has this material. If true, return the material value and scale it. Otherwise, the width of the bar is 0.
 
 There is a bug in the database where are different materials with the same name. Therefore I always get the first value of the materials.
 
