@@ -1,5 +1,6 @@
 ## Process
 - [Concept](https://github.com/MartijnKeesmaat/frontend-data/wiki/concept-process)
+- [From Sketch to Design](https://github.com/MartijnKeesmaat/frontend-data/wiki/From-Sketch-to-Design)
 - [Data Cleaning](https://github.com/MartijnKeesmaat/frontend-data/wiki/Data-cleaning)
 - [Quest For The Query](https://github.com/MartijnKeesmaat/frontend-data/wiki/Quest-for-the-query)
 - [Examples & My work](https://github.com/MartijnKeesmaat/frontend-data/wiki/Examples-&-My-work)
