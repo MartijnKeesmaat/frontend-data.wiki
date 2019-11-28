@@ -6,7 +6,7 @@
 - [The Update Pattern in D3](https://github.com/MartijnKeesmaat/frontend-data/wiki/The-update-pattern-in-D3)
 
 ## Notes & Thoughts
-- [D3 With FreeCodeCamp](https://github.com/MartijnKeesmaat/frontend-data/wiki/d3-basics-free-code-camp)
+- [D3 With FreeCodeCamp](https://github.com/MartijnKeesmaat/frontend-data/wiki/D3-Basics-FreeCodeCamp)
 - [Functional Programming](https://github.com/MartijnKeesmaat/frontend-data/wiki/functional-programming)
 - [Nadieh Bremer Skillshare Course](https://github.com/MartijnKeesmaat/frontend-data/wiki/nadieh-bremer-skillshare)
 
