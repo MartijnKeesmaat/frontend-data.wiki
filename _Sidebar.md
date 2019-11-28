@@ -8,7 +8,7 @@
 ## Notes & Thoughts
 - [D3 With FreeCodeCamp](https://github.com/MartijnKeesmaat/frontend-data/wiki/D3-Basics-FreeCodeCamp)
 - [Functional Programming](https://github.com/MartijnKeesmaat/frontend-data/wiki/functional-programming)
-- [Nadieh Bremer Skillshare Course](https://github.com/MartijnKeesmaat/frontend-data/wiki/nadieh-bremer-skillshare)
+- [Nadieh Bremer Skillshare Course](https://github.com/MartijnKeesmaat/frontend-data/wiki/Nadieh-Bremer-Skillshare-Course)
 
 
 
